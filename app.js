@@ -285,15 +285,6 @@ async function init() {
         }
     }
 
-    // Defensive fallback for custom dispatch events
-    document.addEventListener("polli-connect", (e) => {
-        const key = e.detail?.key || e.detail?.apiKey || e.detail?.token;
-        if (key) {
-            client.setToken(key);
-            updateAuthBadge();
-        }
-    });
-
     document.getElementById("rot-left").addEventListener("click", () => {
         rotationY -= 18;
         renderTower3D();

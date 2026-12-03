@@ -21,6 +21,8 @@ export class PolliTowersClient {
     }
 
     getToken() {
+        const widget = typeof document !== "undefined" ? document.querySelector("polli-connect") : null;
+        if (widget?.apiKey) return widget.apiKey;
         const direct = localStorage.getItem(STORAGE_KEY);
         if (direct) return direct;
         for (const k of [
